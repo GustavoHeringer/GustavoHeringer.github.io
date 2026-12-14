@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gustavo Heringer — Ecologia de invasões biológicas</title>
+  <meta name="description" content="Gustavo Heringer, pesquisador do Instituto Nacional da Mata Atlântica (INMA). Invasões biológicas, custos econômicos das invasões, ecologia urbana e conservação da Mata Atlântica.">
+  <meta name="theme-color" content="#1b4d5c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f4f3;
+      --bg-alt: #e5ebea;
+      --surface: #f9fbfa;
+      --text: #15252a;
+      --muted: #55676b;
+      --line: #d1dbdb;
+      --green: #1b4d5c;
+      --green-2: #2a6f80;
+      --green-soft: #dbe9eb;
+      --ochre: #a8742a;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 12px; background: var(--green); color: #fff; padding: 8px 12px; z-index: 99; }
+
+    /* ---------- NAV ---------- */
+    nav.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    nav.top .wrap { height: 68px; display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .mono { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--text); display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 16px; }
+    nav.top ul { list-style: none; display: flex; gap: 28px; font-size: 14px; }
+    nav.top ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+    nav.top ul a:hover { color: var(--text); }
+
+    /* ---------- HERO ---------- */
+    .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 7.5vw, 6rem); line-height: .98; letter-spacing: -0.025em; margin: 22px 0 28px; }
+    .hero h1 em { color: var(--green); }
+    .hero .claim { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.25; margin-bottom: 20px; max-width: 520px; }
+    .areas { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; max-width: 560px; margin-bottom: 24px; font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--green); }
+    .areas li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
+    .hero .bio { color: var(--muted); max-width: 540px; font-size: 15.5px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--text); border-radius: 2px; transition: background .2s, color .2s; }
+    .btn.solid { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.solid:hover { background: var(--green-2); }
+    .btn.ghost:hover { background: var(--text); color: var(--bg); }
+
+    .portrait { position: relative; justify-self: center; width: min(100%, 380px); }
+    .portrait .ring { position: absolute; inset: -34px; border: 1px solid var(--line); border-radius: 50%; }
+    .portrait .frame { position: relative; aspect-ratio: 4/5; background: linear-gradient(160deg, var(--green-2), var(--green)); overflow: hidden; display: grid; place-items: center; box-shadow: 0 30px 60px -30px rgba(18,45,52,.45); }
+    .portrait .frame img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait .placeholder { color: rgba(255,255,255,.85); text-align: center; font-family: var(--serif); }
+    .portrait .placeholder b { display: block; font-size: 5rem; font-style: italic; font-weight: 400; line-height: 1; }
+    .portrait .placeholder span { font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+    .portrait .strip { z-index: 2; position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 12px 16px; background: rgba(12,34,40,.85); color: #fff; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+    .portrait .quote { z-index: 2; position: absolute; top: -26px; right: -18px; background: var(--surface); border: 1px solid var(--line); padding: 12px 18px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.3; max-width: 200px; text-align: center; }
+
+    /* ---------- PROFILES ---------- */
+    .profiles { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .profiles .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; font-size: 14px; }
+    .profiles .label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .profiles a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .profiles a:hover { border-color: var(--text); }
+
+    /* ---------- STATS ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 40px 0 8px; }
+    .stat { padding: 8px 24px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: none; padding-left: 0; }
+    .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1.1; color: var(--green); }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* ---------- SECTIONS ---------- */
+    section.block { padding: 96px 0 40px; }
+    .sec-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+    .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.3rem); line-height: 1.05; letter-spacing: -0.02em; margin-top: 14px; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
+    .sec-head.solo { grid-template-columns: 1fr; gap: 18px; }
+    .sec-head.solo p { font-family: var(--serif); font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.35; color: var(--text); max-width: 820px; }
+    hr.div { border: none; border-top: 1px solid var(--line); }
+
+    /* research lines */
+    .lines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .line { border-top: 1px solid var(--text); padding-top: 22px; }
+    .line .top { display: flex; justify-content: space-between; align-items: start; margin-bottom: 26px; }
+    .line .top svg { width: 34px; height: 34px; stroke: var(--green); fill: none; stroke-width: 1.3; }
+    .line .top small { font-size: 11px; color: var(--muted); }
+    .line h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin-bottom: 14px; }
+    .line p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .line .kw { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-2); }
+
+    /* publications */
+    .prj { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .prj:first-child { border-top: 1px solid var(--line); }
+    .prj .per { font-size: 13px; color: var(--muted); letter-spacing: .04em; padding-top: 4px; }
+    .prj h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.3; margin-bottom: 6px; }
+    .prj .info { font-size: 13.5px; color: var(--muted); }
+    .prj .info strong { color: var(--text); font-weight: 600; }
+    .status { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); background: var(--green-soft); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .status.done { color: var(--muted); background: var(--bg-alt); }
+    .pub-tools { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { font: inherit; font-size: 13px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--text); transition: all .2s; }
+    .chip:hover { border-color: var(--green); }
+    .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
+    .search { display: flex; align-items: center; border-bottom: 1px solid var(--text); min-width: 260px; }
+    .search input { flex: 1; border: none; background: transparent; padding: 9px 0; font: inherit; font-size: 14px; color: var(--text); outline: none; }
+    .search svg { width: 16px; height: 16px; stroke: var(--text); fill: none; stroke-width: 1.6; }
+    .pub { display: grid; grid-template-columns: 110px 1fr 44px; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .pub .yr { font-family: var(--serif); font-size: 1.5rem; color: var(--muted); line-height: 1.2; }
+    .pub .meta { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .pub h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.3; margin-bottom: 6px; }
+    .pub .au { font-size: 13px; color: var(--muted); }
+    .pub .au strong { color: var(--text); font-weight: 600; }
+    .pub .go { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; text-decoration: none; transition: all .2s; }
+    .pub .go:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .pub-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 18px; font-size: 13px; color: var(--muted); }
+    .pub-foot a { color: var(--green); }
+    .empty { padding: 30px 0; color: var(--muted); display: none; }
+    details.chapters { margin-top: 36px; border: 1px solid var(--line); background: var(--surface); padding: 20px 24px; }
+    details.chapters summary { cursor: pointer; font-family: var(--serif); font-size: 1.25rem; }
+    details.chapters ul { list-style: none; margin-top: 14px; }
+    details.chapters li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    details.chapters li b { color: var(--text); font-weight: 500; }
+
+    /* projects */
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .proj { display: grid; grid-template-columns: 120px 1fr; border: 1px solid var(--line); background: var(--surface); min-height: 210px; }
+    .proj .art { display: grid; place-items: center; background: var(--green); }
+    .proj.alt .art { background: var(--green-soft); }
+    .proj .art svg { width: 56px; height: 56px; stroke: #fff; fill: none; stroke-width: 1.3; }
+    .proj.alt .art svg { stroke: var(--green); }
+    .proj .body { padding: 26px 28px; }
+    .proj .meta { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .proj h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 8px; }
+    .proj p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .proj a { font-size: 13px; color: var(--green); }
+
+    /* timeline */
+    .tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .tl-title { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
+    .tl { list-style: none; border-left: 1px solid var(--green); margin-left: 4px; }
+    .tl li { position: relative; padding: 0 0 30px 26px; }
+    .tl li::before { content: ""; position: absolute; left: -4.5px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .tl .when { font-size: 11.5px; color: var(--muted); letter-spacing: .06em; }
+    .tl h4 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; line-height: 1.2; margin: 2px 0 4px; }
+    .tl .where { font-size: 13.5px; color: var(--muted); }
+    .tl .note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .extra { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--green-soft); }
+    .extra > div { padding: 28px; border-left: 1px solid rgba(27,77,92,.15); }
+    .extra > div:first-child { border-left: none; }
+    .extra h4 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; margin-bottom: 10px; }
+    .extra p, .extra li { font-size: 13.5px; color: var(--muted); }
+    .extra ul { list-style: none; }
+    .extra li { padding: 2px 0; }
+
+    /* contact */
+    .contact { background: var(--green); color: #edf4f4; margin-top: 96px; }
+    .contact .wrap { padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+    .contact .eyebrow { color: #bfdade; }
+    .contact .eyebrow::before { background: #bfdade; }
+    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.05; margin: 14px 0 22px; }
+    .contact p { color: #b2cbcf; max-width: 480px; }
+    .contact .btn { border-color: #edf4f4; color: #edf4f4; }
+    .contact .btn.solid { background: #edf4f4; color: var(--green); }
+    .contact .btn.ghost:hover { background: #edf4f4; color: var(--green); }
+    .contact address { font-style: normal; font-size: 14px; color: #b2cbcf; line-height: 1.8; }
+    .contact address b { color: #fff; font-weight: 500; }
+
+    footer { padding: 30px 0 40px; font-size: 12.5px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    /* responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 56px; }
+      .portrait { margin-top: 30px; width: min(100%, 320px); }
+      .lines { grid-template-columns: 1fr 1fr; }
+      .projects, .tl-grid, .contact .wrap, .sec-head { grid-template-columns: 1fr; }
+      .extra { grid-template-columns: 1fr; }
+      .extra > div { border-left: none; border-top: 1px solid rgba(27,77,92,.15); }
+      .stats { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+      .stat:nth-child(3) { border-left: none; padding-left: 0; }
+    }
+    @media (max-width: 720px) {
+      nav.top ul { display: none; }
+      .lines { grid-template-columns: 1fr; }
+      .pub { grid-template-columns: 1fr 40px; }
+      .pub .yr { grid-column: 1 / -1; font-size: 1.1rem; }
+      .prj { grid-template-columns: 1fr; gap: 8px; }
+      .status { justify-self: start; }
+      .proj { grid-template-columns: 1fr; }
+      .proj .art { height: 110px; }
+      .portrait .quote { right: 0; }
+      .search { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<nav class="top">
+  <div class="wrap">
+    <ul>
+      <li><a href="#pesquisa">Pesquisa</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+  <!-- ================= HERO ================= -->
+  <div class="wrap">
+    <header class="hero">
+      <div class="reveal">
+        <div class="eyebrow">Pesquisador · Ecologia e conservação da biodiversidade</div>
+        <h1>Gustavo<br><em>Heringer</em></h1>
+        <ul class="areas">
+          <li>Conservação da biodiversidade</li>
+          <li>Ecologia vegetal</li>
+          <li>Invasões biológicas</li>
+          <li>Macroecologia</li>
+          <li>Síntese ecológica</li>
+          <li>Ecologia quantitativa</li>
+        </ul>
+        <p class="bio">Sou pesquisador do Instituto Nacional da Mata Atlântica (INMA), em Santa Teresa, Espírito Santo. Atuo no monitoramento da biodiversidade, gestão de área preservada, gestão de projetos e pesquisas científicas aplicadas à conservação da biodiversidade.</p>
+        <div class="btns">
+          <a class="btn solid" href="#pesquisa">Conheça minha pesquisa ↓</a>
+          <a class="btn ghost" href="http://lattes.cnpq.br/2987814964691327" target="_blank" rel="noopener">Currículo Lattes ↗</a>
+        </div>
+      </div>
+
+      <div class="portrait reveal">
+        <div class="frame">
+          <!-- FOTO: basta enviar um arquivo chamado foto.jpg para o repositório, junto com este index.html.
+               Enquanto não houver foto, aparece o monograma "gh". -->
+          <img src="foto.jpg" alt="Foto de Gustavo Heringer" onerror="this.remove()" style="position:absolute;inset:0;z-index:1">
+          <div class="placeholder"><b>gh</b><span>sua foto aqui</span></div>
+          <div class="strip"><span>INMA · Brasil</span><span>Santa Teresa · ES</span></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ================= PERFIS ================= -->
+  <div class="profiles">
+    <div class="wrap">
+      <span class="label">Perfis acadêmicos</span>
+      <a href="http://lattes.cnpq.br/2987814964691327" target="_blank" rel="noopener">Lattes ↗</a>
+      <a href="https://orcid.org/0000-0003-2531-4463" target="_blank" rel="noopener">ORCID ↗</a>
+      <a href="https://www.webofscience.com/wos/author/record/AAK-6108-2021" target="_blank" rel="noopener">Web of Science ↗</a>
+      <a href="https://github.com/GustavoHeringer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>40</b><span>artigos em periódicos</span></div>
+      <div class="stat"><b>1019</b><span>citações (Web of Science, dez/2026)</span></div>
+      <div class="stat"><b>19</b><span>índice h</span></div>
+      <div class="stat"><b>29</b><span>periódicos como revisor</span></div>
+    </div>
+  </div>
+
+  <!-- ================= 01 PESQUISA ================= -->
+  <section class="block" id="pesquisa">
+    <div class="wrap">
+      <div class="sec-head solo reveal">
+        <div class="eyebrow">01 / Linhas de pesquisa</div>
+        <p>Combino trabalho de campo, busca sistemática, grandes bases de dados e análise em R para entender os impactos causados por espécies invasoras e os fatores que afetam a distribuição e a composição de espécies.</p>
+      </div>
+
+      <div class="lines">
+        <article class="line reveal">
+          <div class="top">
+            <svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11"/><path d="m25 25 10 10"/><path d="M17 23v-9"/><path d="M17 14c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M17 18c0-2.5-2-4-4.5-4 0 2.5 2 4 4.5 4z"/></svg>
+            <small>01</small>
+          </div>
+          <h3>Monitoramento da biodiversidade</h3>
+          <p>Monitoramento vegetal de longo prazo e efeitos de mudanças globais.</p>
+          <div class="kw">Parcelas permanentes · Dados espaciais</div>
+        </article>
+        <article class="line reveal">
+          <div class="top">
+            <svg viewBox="0 0 40 40"><path d="M20 36V18"/><path d="M20 18c0-7 5-12 13-13-1 8-6 13-13 13z"/><path d="M20 24c0-5-4-9-11-10 1 6 5 10 11 10z"/></svg>
+            <small>02</small>
+          </div>
+          <h3>Invasões biológicas</h3>
+          <p>Fatores que afetam o espalhamento de espécies não-nativas e quais impactos elas causam na biodiversidade.</p>
+          <div class="kw">Acacia · Paisagem · Áreas urbanas</div>
+        </article>
+        <article class="line reveal">
+          <div class="top">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M24 14.5c-1-1.2-2.5-1.8-4-1.8-2.4 0-4 1.3-4 3.2 0 4.4 8.3 2.6 8.3 7.3 0 2-1.8 3.4-4.3 3.4-1.8 0-3.4-.7-4.4-2"/><path d="M20 10v3M20 27v3"/></svg>
+            <small>03</small>
+          </div>
+          <h3>Custos econômicos das invasões</h3>
+          <p>Sínteses em diferentes escalas espaciais sobre o custo econômico causado por espécies invasoras.</p>
+          <div class="kw">InvaCost · Síntese · Política</div>
+        </article>
+        <article class="line reveal">
+          <div class="top">
+            <svg viewBox="0 0 40 40"><path d="M20 36V22"/><path d="M20 28l-5-4M20 25l5-4"/><path d="M12 24c-4 0-7-3-7-6.5 0-3 2-5.5 5-6.2C10.6 7.2 14.8 4 20 4s9.4 3.2 10 7.3c3 .7 5 3.2 5 6.2 0 3.5-3 6.5-7 6.5z"/></svg>
+            <small>04</small>
+          </div>
+          <h3>Conservação e restauração da Mata Atlântica</h3>
+          <p>Carbono e biodiversidade em florestas secundárias, conectividade da paisagem e prioridades para conservar e restaurar a Mata Atlântica.</p>
+          <div class="kw">Restauração · Conectividade · Carbono</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="div"></div>
+
+  <!-- ================= 02 PROJETOS ================= -->
+  <!-- Para adicionar um projeto, copie um bloco <article class="prj"> e edite.
+       Para projeto encerrado, troque "Em andamento" por "Concluído" e a classe status por "status done". -->
+  <section class="block" id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">02 / Projetos</div>
+        </div>
+      </div>
+      <div class="prj-list reveal">
+        <article class="prj">
+          <div class="per">2026 — atual</div>
+          <div>
+            <h3>Monitoramento integrado da Mata Atlântica central: implementação de novas ferramentas no estudo de longo prazo da biodiversidade</h3>
+            <div class="info">Coordenação: Pedro Lage Viana · Instituto Nacional da Mata Atlântica · INMA</div>
+          </div>
+        </article>
+        <article class="prj">
+          <div class="per">2026 — atual</div>
+          <div>
+            <h3>Potencial das áreas passíveis de restauração na Mata Atlântica para sequestro de carbono: uma abordagem integrada com sensoriamento remoto e aprendizado de máquina</h3>
+            <div class="info">Coordenação: João A. A. Meira-Neto e Alex Coelho · Universidade Federal de Viçosa · UFV</div>
+          </div>
+        </article>
+        <article class="prj">
+          <div class="per">2025 — atual</div>
+          <div>
+            <h3>Efeitos sinérgicos entre clima e perda de habitat sobre a biodiversidade e o funcionamento de ecossistemas ao longo de gradientes altitudinais na Mata Atlântica</h3>
+            <div class="info">Coordenação: Chaim José Lasmar · Instituto Nacional da Mata Atlântica · INMA</div>
+          </div>
+        </article>
+        <article class="prj">
+          <div class="per">2025 — atual</div>
+          <div>
+            <h3>INMA a céu aberto: Laboratório Multiusuário de Campo para Estudos da Mata Atlântica (LMC-INMA)</h3>
+            <div class="info">Coordenação: Gustavo Heringer · Instituto Nacional da Mata Atlântica · INMA</div>
+          </div>
+        </article>
+        <article class="prj">
+          <div class="per">2023 — atual</div>
+          <div>
+            <h3>Rede de Monitoramento Florestal na Região Centro-Serrana do Espírito Santo</h3>
+            <div class="info">Coordenação: Pedro Lage Viana · Instituto Nacional da Mata Atlântica · INMA</div>
+          </div>
+        </article>
+        <article class="prj">
+          <div class="per">2023 — atual</div>
+          <div>
+            <h3>Urban areas as hubs for invasive plant species: the promising use of citizen science databases (Hub4IP)</h3>
+            <div class="info">Coordenação: Gustavo Heringer · Instituto Nacional da Mata Atlântica · INMA</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="div"></div>
+
+  <!-- ================= 03 PUBLICAÇÕES ================= -->
+  <section class="block" id="publicacoes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">03 / Produção científica</div>
+        </div>
+      </div>
+
+      <div class="pub-tools">
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="all">Todas</button>
+          <button class="chip" data-f="inv">Invasões biológicas</button>
+          <button class="chip" data-f="custo">Custos econômicos</button>
+          <button class="chip" data-f="urb">Áreas urbanas</button>
+          <button class="chip" data-f="flor">Florestas e conservação</button>
+          <button class="chip" data-f="bot">Botânica</button>
+        </div>
+        <label class="search">
+          <input id="q" type="search" placeholder="Buscar por título, revista ou ano" aria-label="Buscar publicações">
+          <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+        </label>
+      </div>
+
+      <div id="pubs"></div>
+      <p class="empty" id="empty">Nenhuma publicação encontrada para essa busca.</p>
+      <button class="chip" id="more" style="margin-top:22px"></button>
+      <div class="pub-foot">
+        <span id="count"></span>
+        <a href="https://orcid.org/0000-0003-2531-4463" target="_blank" rel="noopener">Lista completa no ORCID ↗</a>
+      </div>
+
+      <details class="chapters">
+        <summary>Capítulos de livro (11)</summary>
+        <ul>
+          <li><b>Impactos de espécies exóticas invasoras sobre as Contribuições da Natureza para as Pessoas</b> — Relatório temático sobre espécies exóticas invasoras, biodiversidade e serviços ecossistêmicos (BPBES). Editora Cubo, 2024.</li>
+          <li><b>History, patterns and impacts of invasive Australian Acacia species in South America: the case of Brazil and Chile</b> — Wattles: Australian Acacia Species Around the World. CABI, 2023.</li>
+          <li><b>Phytosociology in R: a routine to estimate phytosociological parameters</b> — Aplicações da Linguagem R em Análises de Vegetação. Atena, 2020.</li>
+          <li><b>Rarefaction and extrapolation of species diversity during neotropical forest succession: an R routine using iNEXT</b> — Aplicações da Linguagem R em Análises de Vegetação. Atena, 2020.</li>
+          <li><b>Impacto do fogo no banco de sementes de Floresta Estacional Semidecidual Altomontana no Quadrilátero Ferrífero, MG</b> — Aplicações da Linguagem R em Análises de Vegetação. Atena, 2020.</li>
+          <li><b>Pteridófitas</b> — Diversidade Florística nas Cangas do Quadrilátero Ferrífero. Código Editora, 2012.</li>
+          <li>E mais cinco capítulos em floras regionais (2007–2009): Flora do Distrito Federal, Plantas da Floresta Atlântica (JBRJ) e Biodiversidade da Mata Samuel de Paula.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="div"></div>
+
+  <!-- ================= 04 TRAJETÓRIA ================= -->
+  <section class="block" id="trajetoria">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">04 / Trajetória</div>
+        </div>
+      </div>
+
+      <div class="tl-grid">
+        <div class="reveal">
+          <div class="tl-title">Atuação profissional</div>
+          <ul class="tl">
+            <li><div class="when">2025 — atual</div><h4>Pesquisador</h4><div class="where">Instituto Nacional da Mata Atlântica · INMA<br>Santa Teresa, Espírito Santo</div></li>
+            <li><div class="when">2023 — 2025</div><h4>Pesquisador visitante · Bolsa Fundação Alexander von Humboldt</h4><div class="where">Thünen Institute (Braunschweig) e HfWU Nürtingen-Geislingen · Alemanha</div></li>
+            <li><div class="when">2019 — 2024</div><h4>Pós-doutorado · Bolsa PNPD CAPES</h4><div class="where">Universidade Federal de Lavras · UFLA</div></li>
+            <li><div class="when">2018 — 2019</div><h4>Pós-doutorado · DAAD</h4><div class="where">Universidade Federal de Viçosa · UFV</div></li>
+            <li><div class="when">2011 — 2014</div><h4>Instituto Estadual de Florestas · IEF-MG</h4></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="tl-title">Formação acadêmica</div>
+          <ul class="tl">
+            <li><div class="when">2014 — 2018</div><h4>Doutorado em Botânica</h4><div class="where">Universidade Federal de Viçosa · UFV</div><div class="note">Sanduíche na University of Münster (Alemanha). Tese: <em>Biological invasion by Acacia spp. in the Brazilian Atlantic Forest</em>.</div></li>
+            <li><div class="when">2009 — 2011</div><h4>Mestrado em Biologia Vegetal</h4><div class="where">Universidade Federal de Minas Gerais · UFMG</div><div class="note">Selaginellaceae no estado de Minas Gerais.</div></li>
+            <li><div class="when">2003 — 2007</div><h4>Graduação em Ciências Biológicas</h4><div class="where">Universidade Federal de Minas Gerais · UFMG</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="extra reveal">
+        <div>
+          <h4>Corpo editorial</h4>
+          <ul>
+            <li>Austral Ecology · 2024–atual</li>
+            <li>Boletim do Museu de Biologia Mello Leitão · 2026–atual</li>
+            <li>Conselho Editorial do INMA · 2025–atual</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Revisão e comitês</h4>
+          <p>Revisor de 29 periódicos, entre eles Nature Ecology &amp; Evolution, Global Change Biology, Journal of Ecology, Journal of Applied Ecology, New Phytologist e Biological Invasions. Comissões científicas do SIMBIOMA e do ERBOT.</p>
+        </div>
+        <div>
+          <h4>Orientações</h4>
+          <p>Colaborou na coorientação de duas teses de doutorado (UFV), uma dissertação de mestrado (UFLA) e três estudantes de iniciação científica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 CONTATO ================= -->
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">05 / Contato</div>
+        <div class="btns">
+          <a class="btn solid" href="mailto:gustavo.heringer@inma.gov.br">gustavo.heringer@inma.gov.br</a>
+        </div>
+      </div>
+      <address class="reveal">
+        <b>Instituto Nacional da Mata Atlântica</b><br>
+        Santa Teresa · Espírito Santo · Brasil<br>
+        <a href="https://www.gov.br/inma/pt-br" target="_blank" rel="noopener" style="color:#fff">www.gov.br/inma ↗</a>
+      </address>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Gustavo Heringer</span>
+    <a href="#">Voltar ao início ↑</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- PUBLICAÇÕES ----------
+  // Para adicionar um artigo, copie uma linha e edite. Tags: inv, custo, urb, flor, bot.
+  // Se tiver o DOI, troque "doi: ''" pelo DOI (ex.: '10.1016/j.scitotenv.2024.170336') e o link vai direto ao artigo.
+  const PUBS = [
+    { y: 2026, j: 'Nature Plants', t: 'Non-native and invasive tree species are abundant in neotropical secondary forest but decline over time', a: 'Resende A.F., Poorter L., Matos F.A.R. et al.', tags: ['inv','flor'] },
+    { y: 2025, j: 'Oryx', t: 'From forests to fields, from knowledge to action: the challenge of conserving the Atlantic Forest', a: 'Lasmar C., Heringer G., Gonella P.M., Kaizer M.C.', tags: ['flor'] },
+    { y: 2025, j: 'Global Ecology and Conservation', t: 'Anthropogenic disturbances shape functional composition and diversity in Brazilian savanna: contrasting effects of local and landscape-scale drivers', a: 'Pires Coelho A.J., Silla F., Magnago L.F.S. et al.', tags: ['flor'] },
+    { y: 2025, j: 'Biological Conservation', t: 'Conservation paradoxes and challenges in invasive alien species with economic costs', a: 'Robuchon M., Bernery C., Cardoso A.C. et al.', tags: ['inv','custo'] },
+    { y: 2025, j: 'Ecological Solutions and Evidence', t: 'GUBIC: The global urban biological invasions compendium for plants', a: 'Li D., Potgieter L.J., Aronson M.F.J. et al.', tags: ['inv','urb'] },
+    { y: 2024, j: 'Global Ecology and Biogeography', t: 'Biogeographic isolation and climate shape the evolutionary heritage of Neotropical inselbergs', a: 'Pinto-Junior H.V., Heringer G., Diniz E.S. et al.', tags: ['flor'] },
+    { y: 2024, j: 'Science of the Total Environment', t: 'Economic costs of invasive non-native species in urban areas: an underexplored financial drain', a: 'Heringer G., Fernandez R.D., Bang A. et al.', tags: ['inv','custo','urb'] },
+    { y: 2024, j: 'Invasive Plant Science and Management', t: 'Anthropogenic factors, not altitude, shape native and nonnative plant species distributional patterns in a tropical mountain protected area', a: 'da Rosa H.H.M., Silveira R.A.D., Oliveira B.C.M., Heringer G., Zenni R.D.', tags: ['inv'] },
+    { y: 2024, j: 'Biological Invasions', t: 'Invasive non-native species in Brazil: an updated overview', a: 'Zenni R.D., Ziller S.R., da Rosa C.A. et al.', tags: ['inv'] },
+    { y: 2024, j: 'Biological Reviews', t: 'Taming the terminological tempest in invasion science', a: 'Soto I., Balzani P., Carneiro L. et al.', tags: ['inv'] },
+    { y: 2024, j: 'Ecological Research', t: 'Dataset of the impacts of invasive alien species in Brazil', a: 'Sampaio Franco A.C., da Rocha R.M., Pivello V.R. et al.', tags: ['inv'] },
+    { y: 2023, j: 'Urban Ecosystems', t: 'Decreased functional dispersal traits of spontaneous plants in urban areas', a: 'de Almeida J.W., Heringer G., Zenni R.D.', tags: ['urb'] },
+    { y: 2023, j: 'BioScience', t: 'Recent advances in availability and synthesis of the economic costs of biological invasions', a: 'Ahmed D.A., Haubrock P.J., Cuthbert R.N. et al.', tags: ['inv','custo'] },
+    { y: 2023, j: 'Scientific Reports', t: 'Underexplored and growing economic costs of invasive alien trees', a: 'Fernandez R.D., Haubrock P.J., Cuthbert R., Heringer G. et al.', tags: ['inv','custo'] },
+    { y: 2023, j: 'Science of the Total Environment', t: 'Ecosystem variables importance in the presence and abundance of a globally invasive fish', a: 'Bueno M.L., Heringer G., Carvalho D., Robinson T., Pompeu P., Zenni R.D.', tags: ['inv'] },
+    { y: 2023, j: 'Austral Ecology', t: 'Urbanization and abundance of floral resources affect bee communities in medium-sized neotropical cities', a: 'Tavares Brancher K.P., Graf L.V., Heringer G., Zenni R.D.', tags: ['urb'] },
+    { y: 2022, j: 'Philosophical Transactions of the Royal Society B', t: 'Invasive alien Acacias rapidly stock carbon, but threatened biodiversity recovery in young second-growth forests', a: 'Matos F.A.R., Edwards D.P., Magnago L.F., Heringer G. et al.', tags: ['inv','flor'] },
+    { y: 2022, j: 'Journal of Environmental Management', t: 'Multiple drivers influence tree species diversity and above-ground carbon stock in second-growth Atlantic forests: implications for the passive restoration', a: 'Pires Coelho A.J., Matos F.A.R., Villa P.M., Heringer G. et al.', tags: ['flor'] },
+    { y: 2022, j: 'Environmental Science and Pollution Research', t: 'Why is Brachiaria decumbens Stapf. a common species in the mining tailings of the Fundão dam in Minas Gerais, Brazil?', a: 'Silva D.R., Schaefer C.E.G.R., Kuki K.N., Santos M.F.S., Heringer G., Silva L.C.', tags: ['inv'] },
+    { y: 2022, j: 'Biological Invasions', t: 'Surprisingly high economic costs of biological invasions in protected areas', a: 'Moodley D., Angulo E., Cuthbert R. et al.', tags: ['inv','custo'] },
+    { y: 2022, j: 'Forest Ecology and Management', t: 'Atlantic Forest recovery after long-term eucalyptus plantations: the role of zoochoric and shade-tolerant tree species on carbon stock', a: 'Coelho A.J.P., Villa P.M., Matos F.A.R., Heringer G. et al.', tags: ['flor'] },
+    { y: 2021, j: 'Urban Ecosystems', t: 'Urbanization affects the richness of invasive alien trees but has limited influence on species composition', a: 'Heringer G., Faria L.B., Villa P.M., Araujo A.U., Botan A.L.M., Zenni R.D.', tags: ['inv','urb'] },
+    { y: 2021, j: 'NeoBiota', t: 'The economic costs of biological invasions in Central and South America: a first regional assessment', a: 'Heringer G., Angulo E., Ballesteros-Mejia L. et al.', tags: ['inv','custo'] },
+    { y: 2021, j: 'NeoBiota', t: 'The economic costs of biological invasions in Brazil: a first assessment', a: 'Adelino J.R.P., Heringer G., Diagne C., Courchamp F., Faria L.D.B., Zenni R.D.', tags: ['inv','custo'] },
+    { y: 2021, j: 'Science of the Total Environment', t: 'Non-English languages enrich scientific knowledge: the example of economic costs of biological invasions', a: 'Angulo E., Diagne C., Ballesteros-Mejia L. et al.', tags: ['inv','custo'] },
+    { y: 2021, j: 'Biodiversity and Conservation', t: 'The environmental filtering and the conservation of tropical dry forests in mountains in a global change scenario', a: 'Cisneros C.M.G., Heringer G., Domen Y.S.M., Sánchez L.R., Meira-Neto J.A.A.', tags: ['flor'] },
+    { y: 2020, j: 'Applied Vegetation Science', t: 'Acacia invasion is facilitated by landscape permeability: the role of habitat degradation and road networks', a: 'Heringer G., Thiele J., Amaral C.H. et al.', tags: ['inv'] },
+    { y: 2020, j: 'Forest Ecology and Management', t: 'Prioritizing landscape connectivity of a tropical forest biodiversity hotspot in global change scenario', a: 'Oliveira-Junior N.D., Heringer G., Bueno M.L., Pontara V., Meira-Neto J.A.A.', tags: ['flor'] },
+    { y: 2020, j: 'Forest Ecology and Management', t: 'Stand structural attributes and functional trait composition overrule the effects of functional divergence on aboveground biomass during Amazon forest succession', a: 'Villa P.M., Ali A., Martins S.V. et al.', tags: ['flor'] },
+    { y: 2020, j: 'Journal for Nature Conservation', t: 'Assessing the effectiveness of protected areas for the conservation of ferns and lycophytes in the Brazilian state of Minas Gerais', a: 'Heringer G., Almeida T.E., Dittrich V.A.O., Salino A.', tags: ['bot','flor'] },
+    { y: 2019, j: 'Biological Invasions', t: 'Can Acacia mangium and Acacia auriculiformis hinder restoration efforts in the Brazilian Atlantic Forest under current and future climate conditions?', a: 'Heringer G., Bueno M.L., Meira-Neto J.A.A., Matos F.A.R., Neri A.V.', tags: ['inv'] },
+    { y: 2019, j: 'Biological Invasions', t: 'Biological invasion threatens the sandy-savanna Mussununga ecosystem in the Brazilian Atlantic Forest', a: 'Heringer G., Thiele J., Meira-Neto J.A.A., Neri A.V.', tags: ['inv'] },
+    { y: 2018, j: 'Revista de Biología Tropical', t: 'Relación especie-área y distribución de la abundancia de especies en una comunidad vegetal de un inselberg tropical: efecto del tamaño de los parches', a: 'Villa P.M., Cardinelli L.S., Magnago L.F., Heringer G. et al.', tags: ['flor'] },
+    { y: 2018, j: 'Acta Amazonica', t: 'Phylogenetic structure is determined by patch size in rock outcrop vegetation on an Inselberg from Northern Amazon basin', a: 'Villa P.M., Gastauer M., Martins S.V. et al.', tags: ['flor'] },
+    { y: 2017, j: 'Frontiers in Environmental Science', t: 'Open-source processing and analysis of aerial imagery acquired with a low-cost unmanned aerial system to support invasive plant management', a: 'Lehmann J.R.K., Prinz T., Ziller S.R., Thiele J., Heringer G. et al.', tags: ['inv'] },
+    { y: 2017, j: 'MG.Biota', t: 'Serapilheira acumulada em dois estágios de sucessão de uma Floresta Estacional Semidecidual no Parque Estadual da Serra do Brigadeiro, MG', a: 'Villa P.M., Moreira G.F., Lima E.O., Heringer G., Martins S.V., Rocha A.S.', tags: ['flor'] },
+    { y: 2016, j: 'Acta Botanica Brasilica', t: 'Selaginella P. Beauv. from Minas Gerais, Brazil', a: 'Heringer G., Valdespino I.A., Salino A.', tags: ['bot'] },
+    { y: 2015, j: 'Phytotaxa', t: 'Selaginella salinoi (Selaginellaceae), a new species from Brazil', a: 'Góes-Neto L.A.A., Heringer G., Salino A.', tags: ['bot'] },
+    { y: 2015, j: 'PhytoKeys', t: 'Seven new species of Selaginella subg. Stachygynandrum (Selaginellaceae) from Brazil and new synonyms for the genus', a: 'Valdespino I.A., Heringer G., Salino A., Góes-Neto L.A., Ceballos J.', tags: ['bot'] },
+    { y: 2012, j: 'MG.Biota', t: 'A importância dos naturalistas para a biodiversidade vegetal: especial referência ao mineiro Álvaro da Silveira', a: 'Heringer G.', tags: ['bot'] },
+  ];
+
+  const TAG = { inv: 'Invasões', custo: 'Custos econômicos', urb: 'Áreas urbanas', flor: 'Florestas e conservação', bot: 'Botânica' };
+  const box = document.getElementById('pubs');
+  let filter = 'all', expanded = false;
+  const moreBtn = document.getElementById('more');
+  moreBtn.addEventListener('click', () => { expanded = true; render(); });
+
+  function authors(a) {
+    if (a.includes('Heringer G.')) return a.replace('Heringer G.', '<strong>Heringer G.</strong>');
+    return a + ' · <strong>G. Heringer</strong>';
+  }
+  function link(p) {
+    return p.doi ? 'https://doi.org/' + p.doi : 'https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + p.t + '"');
+  }
+  function render() {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const list = PUBS.filter(p =>
+      (filter === 'all' || p.tags.includes(filter)) &&
+      (!q || (p.t + ' ' + p.j + ' ' + p.y + ' ' + p.a).toLowerCase().includes(q))
+    );
+    const shown = (expanded || q) ? list : list.slice(0, 10);
+    moreBtn.style.display = (!q && !expanded && list.length > 10) ? 'inline-block' : 'none';
+    moreBtn.textContent = `Ver todas as ${list.length} publicações ↓`;
+    let lastY = null;
+    box.innerHTML = shown.map(p => {
+      const yr = p.y !== lastY ? p.y : '';
+      lastY = p.y;
+      return `<article class="pub">
+        <div class="yr">${yr}</div>
+        <div>
+          <div class="meta">${p.j} · ${p.tags.map(t => TAG[t]).join(' · ')}</div>
+          <h3>${p.t}</h3>
+          <div class="au">${authors(p.a)}</div>
+        </div>
+        <a class="go" href="${link(p)}" target="_blank" rel="noopener" aria-label="Abrir artigo">↗</a>
+      </article>`;
+    }).join('');
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+    document.getElementById('count').textContent = `Mostrando ${shown.length} de ${PUBS.length} artigos`;
+  }
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    filter = b.dataset.f; render();
+  });
+  document.getElementById('q').addEventListener('input', render);
+  render();
+
+  // ---------- animação ao rolar ----------
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
