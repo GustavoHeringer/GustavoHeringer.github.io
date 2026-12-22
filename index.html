@@ -110,6 +110,12 @@
     .prj .info strong { color: var(--text); font-weight: 600; }
     .status { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); background: var(--green-soft); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
     .status.done { color: var(--muted); background: var(--bg-alt); }
+    .collab { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; }
+    .collab-num b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--green); }
+    .collab-num span { display: block; margin-top: 10px; font-size: 15px; color: var(--muted); }
+    .collab-fig { display: block; background: #fff; border: 1px solid var(--line); padding: 16px; transition: border-color .2s; }
+    .collab-fig:hover { border-color: var(--green); }
+    .collab-fig img { display: block; width: 100%; height: auto; }
     .pub-tools { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip { font: inherit; font-size: 13px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--text); transition: all .2s; }
@@ -205,6 +211,8 @@
       .pub { grid-template-columns: 1fr 40px; }
       .pub .yr { grid-column: 1 / -1; font-size: 1.1rem; }
       .prj { grid-template-columns: 1fr; gap: 8px; }
+      .collab { grid-template-columns: 1fr; gap: 24px; }
+      .collab-num b { font-size: 1.1rem; }
       .status { justify-self: start; }
       .proj { grid-template-columns: 1fr; }
       .proj .art { height: 110px; }
@@ -222,6 +230,7 @@
       <li><a href="#pesquisa">Pesquisa</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#colaboracoes">Colaborações</a></li>
       <li><a href="#trajetoria">Trajetória</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -442,12 +451,30 @@
 
   <div class="wrap"><hr class="div"></div>
 
-  <!-- ================= 04 TRAJETÓRIA ================= -->
+  <!-- ================= 04 COLABORAÇÕES ================= -->
+  <!-- A imagem vem do arquivo rede-colaboracao.png, enviado ao repositório junto com este index.html. -->
+  <section class="block" id="colaboracoes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">04 / Colaborações</div>
+      </div>
+      <div class="collab reveal">
+        <div class="collab-num"><b>337</b><span>coautores em artigos científicos e capítulos de livro</span></div>
+        <a class="collab-fig" href="rede-colaboracao.png" target="_blank" rel="noopener" title="Abrir imagem em tamanho maior">
+          <img src="rede-colaboracao.png" alt="Rede de colaboração científica de Gustavo Heringer, com seus coautores agrupados em grupos de colaboração" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="div"></div>
+
+  <!-- ================= 05 TRAJETÓRIA ================= -->
   <section class="block" id="trajetoria">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="eyebrow">04 / Trajetória</div>
+          <div class="eyebrow">05 / Trajetória</div>
         </div>
       </div>
 
@@ -493,11 +520,11 @@
     </div>
   </section>
 
-  <!-- ================= 05 CONTATO ================= -->
+  <!-- ================= 06 CONTATO ================= -->
   <section class="contact" id="contato">
     <div class="wrap">
       <div class="reveal">
-        <div class="eyebrow">05 / Contato</div>
+        <div class="eyebrow">06 / Contato</div>
         <div class="btns">
           <a class="btn solid" href="mailto:gustavo.heringer@inma.gov.br">gustavo.heringer@inma.gov.br</a>
         </div>
